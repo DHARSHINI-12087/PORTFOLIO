@@ -1,188 +1,642 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CareerCompass - Find Your Future</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K. Dharshini | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #102747;
+  --blue: #2864a8;
+  --light: #edf4fc;
+  --white: #fff;
+  --text: #26364a;
+  --muted: #718096;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f8faff;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Navigation */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 15px #1027470b;
+}
+
+.logo {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 21px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+/* Hero Section */
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 70px 10%;
+  background: linear-gradient(120deg, #edf4fc, white);
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.tag {
+  color: var(--blue);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 68px);
+  color: var(--navy);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.hero h2 {
+  font-size: 21px;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 18px 0 25px;
+  max-width: 500px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--navy);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin: 5px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--blue);
+  transform: translateY(-3px);
+}
+
+/* Perfect Circular Profile Photo */
+
+.photo-frame {
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: #dce9f8;
+  overflow: hidden;
+  border: 8px solid white;
+  box-shadow: 0 15px 45px #10274720;
+  flex-shrink: 0;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Common Sections */
+
+section {
+  padding: 85px 10%;
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 37px;
+  color: var(--navy);
+  margin: 8px 0 30px;
+}
+
+/* About */
+
+.about-box {
+  max-width: 850px;
+  color: #617087;
+}
+
+/* Skills and Education */
+
+.skills,
+.education {
+  background: var(--light);
+}
+
+/* Cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5edf7;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #10274712;
+}
+
+.card h3 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+.project {
+  border-left: 4px solid var(--blue);
+}
+
+/* Education Timeline */
+
+.timeline {
+  border-left: 2px solid #b8cee8;
+  padding-left: 25px;
+}
+
+.timeline-item {
+  margin-bottom: 28px;
+}
+
+.timeline-item h3 {
+  color: var(--navy);
+}
+
+.timeline-item p {
+  color: var(--muted);
+}
+
+/* Certificates */
+
+.cert-heading {
+  color: var(--blue);
+  margin: 35px 0 18px;
+}
+
+/* Contact */
+
+.contact {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+}
+
+.contact .section-title {
+  color: white;
+}
+
+.contact p {
+  color: #c5d4e8;
+  margin-bottom: 20px;
+}
+
+.contact a {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin: 10px;
+  padding: 10px 17px;
+  border: 1px solid #8ca8c9;
+  border-radius: 7px;
+}
+
+.contact a:hover {
+  background: var(--blue);
+}
+
+/* Footer */
+
+footer {
+  background: #0b1c33;
+  color: #b7c6d9;
+  text-align: center;
+  padding: 20px;
+  font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 750px) {
+
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 5%;
+  }
+
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  nav > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 55px 7%;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .photo-frame {
+    width: 240px;
+    height: 240px;
+  }
+
+  section {
+    padding: 65px 7%;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<!-- Navigation Bar -->
-<header>
-    <h2>🧭 CareerCompass</h2>
+<!-- Navigation -->
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#careers">Careers</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#dashboard">Dashboard</a>
-    </nav>
+<nav>
+  <div class="logo">K. Dharshini</div>
+
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+
+<header class="hero">
+
+  <div class="hero-text">
+    <span class="tag">AI & DATA SCIENCE STUDENT</span>
+
+    <h1>Hello, I'm<br>K. Dharshini</h1>
+
+    <h2>Learning. Building. Growing.</h2>
+
+    <p>
+      An aspiring Data Scientist exploring technology,
+      programming and creative problem-solving.
+      I enjoy learning new skills and turning ideas
+      into meaningful projects.
+    </p>
+
+    <a href="#projects" class="btn">Explore My Work</a>
+    <a href="#contact" class="btn">Contact Me</a>
+  </div>
+
+  <div class="photo-frame">
+    <img src="./profile.jpeg" alt="K. Dharshini">
+  </div>
+
 </header>
 
-<!-- Home Section -->
-<section id="home" class="hero">
-    <h1>Discover Your Passion.<br>
-        <span>Design Your Future.</span>
-    </h1>
+<!-- About Section -->
 
-    <p>Explore career opportunities, learn new skills
-       and build your future with CareerCompass.</p>
+<section id="about">
 
-    <a href="#careers" class="button">Explore Careers →</a>
-    <a href="#quiz" class="button">Take Career Quiz</a>
+  <span class="section-label">GET TO KNOW ME</span>
 
-    <div class="hero-card">
-        <h2>🧭 Find Your Path</h2>
-        <p>Explore • Learn • Grow</p>
-    </div>
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-box">
+    <p>
+      I am K. Dharshini, a B.Tech Artificial Intelligence
+      and Data Science student at SRM Easwari Engineering
+      College. I am interested in data science, technology
+      and continuous learning.
+    </p>
+
+    <p style="margin-top:15px">
+      I am currently strengthening my programming,
+      database and web development fundamentals while
+      exploring opportunities to gain practical experience.
+    </p>
+  </div>
+
 </section>
 
-<!-- Career Exploration -->
-<section id="careers">
-    <h2>Explore Your Dream Career</h2>
-    <p>Discover career opportunities and required skills.</p>
+<!-- Skills Section -->
 
-    <input type="text" id="search"
-           placeholder="Search careers..."
-           onkeyup="searchCareer()">
+<section class="skills" id="skills">
 
-    <select id="filter" onchange="searchCareer()">
-        <option value="all">All Categories</option>
-        <option value="technology">Technology</option>
-        <option value="design">Design</option>
-        <option value="business">Business</option>
-    </select>
+  <span class="section-label">WHAT I KNOW</span>
 
-    <div class="cards">
+  <h2 class="section-title">My Skills</h2>
 
-        <div class="card" data-category="technology">
-            <h1>📊</h1>
-            <h3>Data Scientist</h3>
-            <p>Analyze data and discover useful patterns.</p>
-            <p>Python • SQL • Statistics</p>
-            <button onclick="showRoadmap('data')">Explore Roadmap</button>
-        </div>
+  <div class="grid">
 
-        <div class="card" data-category="technology">
-            <h1>🤖</h1>
-            <h3>AI Engineer</h3>
-            <p>Build intelligent applications using AI.</p>
-            <p>Python • Mathematics • Machine Learning</p>
-            <button onclick="showRoadmap('ai')">Explore Roadmap</button>
-        </div>
-
-        <div class="card" data-category="technology">
-            <h1>🌐</h1>
-            <h3>Web Developer</h3>
-            <p>Create attractive and interactive websites.</p>
-            <p>HTML • CSS • JavaScript</p>
-            <button onclick="showRoadmap('web')">Explore Roadmap</button>
-        </div>
-
-        <div class="card" data-category="design">
-            <h1>🎨</h1>
-            <h3>UI/UX Designer</h3>
-            <p>Design creative and user-friendly applications.</p>
-            <p>Figma • Wireframing • Prototyping</p>
-            <button onclick="showRoadmap('design')">Explore Roadmap</button>
-        </div>
-
-        <div class="card" data-category="technology">
-            <h1>🛡️</h1>
-            <h3>Cybersecurity Analyst</h3>
-            <p>Protect computer systems and digital information.</p>
-            <p>Networking • Linux • Security</p>
-            <button onclick="showRoadmap('cyber')">Explore Roadmap</button>
-        </div>
-
-        <div class="card" data-category="business">
-            <h1>📈</h1>
-            <h3>Business Analyst</h3>
-            <p>Improve business decisions through data analysis.</p>
-            <p>Excel • SQL • Business Analytics</p>
-            <button onclick="showRoadmap('business')">Explore Roadmap</button>
-        </div>
-
+    <div class="card">
+      <h3>Programming</h3>
+      <p>C fundamentals and Python foundations.</p>
     </div>
+
+    <div class="card">
+      <h3>Database</h3>
+      <p>SQL fundamentals and introductory database concepts.</p>
+    </div>
+
+    <div class="card">
+      <h3>Web Development</h3>
+      <p>HTML, basic CSS and JavaScript.</p>
+    </div>
+
+    <div class="card">
+      <h3>Creative Tools</h3>
+      <p>InShot, PicsArt and Microsoft Copilot.</p>
+    </div>
+
+  </div>
+
 </section>
 
-<!-- Learning Roadmap -->
-<section id="roadmap">
-    <h2>Your Career Learning Roadmap</h2>
-    <p>Learn, practise and complete skills step by step.</p>
+<!-- Projects Section -->
 
-    <div class="roadmap-box">
-        <h3 id="roadmapTitle">Data Scientist Roadmap</h3>
+<section id="projects">
 
-        <div id="roadmapSteps"></div>
+  <span class="section-label">WHAT I'VE WORKED ON</span>
 
-        <h3>Learning Progress:
-            <span id="progressText">0%</span>
-        </h3>
+  <h2 class="section-title">My Projects</h2>
 
-        <progress id="progressBar" value="0" max="100"></progress>
+  <div class="grid">
+
+    <div class="card project">
+      <h3>CareerCompass</h3>
+
+      <p>
+        A collaborative college project. My contribution
+        focused on creating the webpage structure using HTML.
+      </p>
+
+      <a href="./careercompass/index.html" target="_blank">
+        View Project →
+      </a>
     </div>
+
+    <div class="card project">
+      <h3>To-Do List</h3>
+
+      <p>
+        A beginner web development practice project using
+        HTML and JavaScript to create a simple task list.
+      </p>
+
+      <a href="./todo.html" target="_blank">
+        View Project →
+      </a>
+    </div>
+
+  </div>
+
 </section>
 
-<!-- Career Quiz -->
-<section id="quiz">
-    <h2>Discover Your Career Interests</h2>
-    <p>Answer simple questions to explore suitable careers.</p>
+<!-- Education Section -->
 
-    <div class="quiz-box" id="quizBox">
-        <h2>🎯 Find Your Career Direction</h2>
-        <p>Discover career options based on your interests.</p>
+<section class="education" id="education">
 
-        <button onclick="startQuiz()">Start Career Quiz</button>
+  <span class="section-label">MY JOURNEY</span>
+
+  <h2 class="section-title">Education</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>B.Tech – Artificial Intelligence and Data Science</h3>
+      <p>SRM Easwari Engineering College | 2026 – Present</p>
     </div>
+
+    <div class="timeline-item">
+      <h3>Higher Secondary Education</h3>
+      <p>PM SHRI Kendriya Vidyalaya No. 1, Arakkonam</p>
+      <p>2026 | 433 / 500</p>
+    </div>
+
+  </div>
+
 </section>
 
-<!-- Student Dashboard -->
-<section id="dashboard">
-    <h2>My Career Dashboard</h2>
-    <p>Track your learning journey and achievements.</p>
+<!-- Certificates Section -->
 
-    <div class="cards">
+<section id="certificates">
 
-        <div class="card">
-            <h1>🎯</h1>
-            <h3>Selected Career</h3>
-            <h2 id="selectedCareer">Data Scientist</h2>
-        </div>
+  <span class="section-label">LEARNING & ACHIEVEMENTS</span>
 
-        <div class="card">
-            <h1>📚</h1>
-            <h3>Completed Skills</h3>
-            <h2 id="completedSkills">0</h2>
-        </div>
+  <h2 class="section-title">Certifications</h2>
 
-        <div class="card">
-            <h1>🏆</h1>
-            <h3>Learning Progress</h3>
-            <h2 id="dashboardProgress">0%</h2>
-        </div>
+  <h3 class="cert-heading">Cisco Certifications</h3>
 
+  <div class="grid">
+
+    <div class="card">
+      <h3>Introduction to Cybersecurity</h3>
+      <p>Cisco Networking Academy</p>
+      <a href="./certificates/cisco-cybersecurity.pdf" target="_blank">
+        View Certificate →
+      </a>
     </div>
 
-    <div class="motivation">
-        <h2>🌟 Every Expert Was Once a Beginner!</h2>
-        <p>Small steps today create big opportunities tomorrow.</p>
-
-        <a href="#roadmap" class="button">Continue Learning</a>
+    <div class="card">
+      <h3>Introduction to Cyber Threat Management</h3>
+      <p>Cisco Networking Academy</p>
+      <a href="./certificates/cisco-threat-management.pdf" target="_blank">
+        View Certificate →
+      </a>
     </div>
+
+    <div class="card">
+      <h3>Endpoint Security</h3>
+      <p>Cisco Networking Academy</p>
+      <a href="./certificates/endpoint-security.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Network Defence</h3>
+      <p>Cisco Networking Academy</p>
+      <a href="./certificates/network-defence.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+  </div>
+
+  <h3 class="cert-heading">Other Certifications</h3>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Introduction to SQL</h3>
+      <p>Snowflake</p>
+      <a href="./certificates/snowflake-sql.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Basics of Data Science</h3>
+      <p>UniAthena</p>
+      <a href="./certificates/data-science.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Microsoft Copilot Productivity</h3>
+      <p>Microsoft</p>
+      <a href="./certificates/copilot.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Impactful Writing Skills</h3>
+      <p>Wadhwani / Learnathon</p>
+      <a href="./certificates/writing-skills.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>Assembly Modelling and CAM Lathe</h3>
+      <p>Autodesk</p>
+      <a href="./certificates/autodesk.pdf" target="_blank">
+        View Certificate →
+      </a>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Contact Section -->
+
+<section class="contact" id="contact">
+
+  <span class="section-label">LET'S CONNECT</span>
+
+  <h2 class="section-title">Get In Touch</h2>
+
+  <p>
+    Open to learning opportunities, collaboration and internships.
+  </p>
+
+  <a href="mailto:kdharshini526@gmail.com">Email</a>
+
+  <a href="https://github.com/DHARSHINI-12087" target="_blank">
+    GitHub
+  </a>
+
+  <a href="https://www.linkedin.com/in/dharshini-k121008/" target="_blank">
+    LinkedIn
+  </a>
+
+  <a href="https://leetcode.com/u/Dharshinik121008/" target="_blank">
+    LeetCode
+  </a>
+
 </section>
 
 <!-- Footer -->
-<footer>
-    <h2>🧭 CareerCompass</h2>
-    <p>Your guide to career exploration and skill development.</p>
-    <p>© 2026 CareerCompass | College Web Project</p>
-    <p>Dream • Learn • Achieve 🚀</p>
-</footer>
 
-<script src="script.js"></script>
+<footer>
+  © 2026 K. Dharshini | All Rights Reserved
+</footer>
 
 </body>
 </html>
