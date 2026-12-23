@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf3ff, #f7faff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #20304a;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(50, 90, 150, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2864b5;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b8798;
+            margin-bottom: 25px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #d5e2f3;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #397bd0;
+        }
+
+        button {
+            background: #397bd0;
+            color: white;
+            border: none;
+            padding: 12px 17px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #245ca5;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 22px;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f3f7fd;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+        }
+
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        li.completed span {
+            text-decoration: line-through;
+            color: #929eae;
+        }
+
+        .check {
+            width: 18px;
+            height: 18px;
+            accent-color: #397bd0;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: #e65c68;
+            padding: 8px 11px;
+        }
+
+        .delete:hover {
+            background: #c83d4a;
+        }
+
+        .task-count {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #397bd0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>My To-Do List</h1>
+        <p class="subtitle">Plan your day, one task at a time ✨</p>
+
+        <div class="input-area">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <p class="task-count" id="taskCount">
+            No tasks yet
+        </p>
+
+        <a href="index.html" class="back">← Back to Portfolio</a>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+
+        function saveTasks() {
+            localStorage.setItem("myTasks", JSON.stringify(tasks));
+        }
+
+        function renderTasks() {
+            const list = document.getElementById("taskList");
+            list.innerHTML = "";
+
+            tasks.forEach((task, index) => {
+                const li = document.createElement("li");
+
+                if (task.completed) {
+                    li.classList.add("completed");
+                }
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.className = "check";
+                checkbox.checked = task.completed;
+
+                checkbox.addEventListener("change", () => {
+                    tasks[index].completed = checkbox.checked;
+                    saveTasks();
+                    renderTasks();
+                });
+
+                const span = document.createElement("span");
+                span.textContent = task.text;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete";
+
+                deleteButton.addEventListener("click", () => {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                    renderTasks();
+                });
+
+                li.append(checkbox, span, deleteButton);
+                list.appendChild(li);
+            });
+
+            const completed = tasks.filter(task => task.completed).length;
+            document.getElementById("taskCount").textContent =
+                `${completed} completed • ${tasks.length} total tasks`;
+        }
+
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const value = input.value.trim();
+
+            if (value === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            tasks.push({
+                text: value,
+                completed: false
+            });
+
+            saveTasks();
+            renderTasks();
+            input.value = "";
+        }
+
+        document.getElementById("taskInput")
+            .addEventListener("keydown", function(event) {
+                if (event.key === "Enter") {
+                    addTask();
+                }
+            });
+
+        renderTasks();
+    </script>
+
+</body>
+</html>
